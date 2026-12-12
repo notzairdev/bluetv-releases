@@ -1,0 +1,52 @@
+name: Publicar BLUE TV para Windows
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+concurrency:
+  group: bluetv-public-release
+  cancel-in-progress: false
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Validar la versión, la firma y el ejecutable
+        run: |
+          node --input-type=module <<'NODE'
+          import { createHash, verify } from 'node:crypto';
+          import { readFileSync } from 'node:fs';
+          const pkg = JSON.parse(readFileSync('dist/update.json'));
+          const {version, runtime, size, sha256, signature} = pkg;
+          const payload = readFileSync('dist/BLUE-TV.update');
+          const key = Buffer.from('302a300506032b6570032100258722df571a7eb1664e0747a550b08ddd290307fdcebae71f5f5d1f4d05c395', 'hex');
+          const message = Buffer.from(`BLUE-TV/windows-x64\n${version}\n${runtime}\n${size}\n${sha256}\n`);
+          if (!/^\d+\.\d+\.\d+$/.test(version) || process.env.GITHUB_REF_NAME !== 'v' + version ||
+              runtime !== 1 || size !== payload.length || createHash('sha256').update(payload).digest('hex') !== sha256 ||
+              !verify(null, message, {key, type:'spki', format:'der'}, Buffer.from(signature, 'hex'))) {
+            throw new Error('Firma o versión inválida');
+          }
+          NODE
+      - name: Preparar el ZIP con el motor multimedia verificado
+        run: |
+          curl --fail --location --retry 3 --proto '=https' -o runtime.zip \
+            "https://github.com/$GITHUB_REPOSITORY/releases/download/runtime-v1/BLUE-TV-runtime-v1.zip"
+          echo '3db72582d3f2c33cd6f0d5c5a2abf67e3ec9236d174ac967196e8d01f85cbe95  runtime.zip' | sha256sum -c
+          unzip -q runtime.zip -d package
+          cp dist/BLUE-TV.update 'package/BLUE TV.exe'
+          cp dist/LEEME.txt 'package/Leer primero.txt'
+          (cd package && zip -q -r ../BLUE-TV-Windows-x64.zip .)
+          sha256sum BLUE-TV-Windows-x64.zip > SHA256SUMS.txt
+      - name: Publicar todos los archivos juntos
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" --verify-tag --draft \
+            --title "BLUE TV $GITHUB_REF_NAME · Windows x64" \
+            --notes "Para instalar, extrae BLUE-TV-Windows-x64.zip y abre BLUE TV.exe. Si ya usas 0.2.0 o posterior, elige Menú → Actualizaciones. Se requiere tu propia credencial." \
+            BLUE-TV-Windows-x64.zip SHA256SUMS.txt dist/update.json dist/BLUE-TV.update
+          gh release edit "$GITHUB_REF_NAME" --draft=false
