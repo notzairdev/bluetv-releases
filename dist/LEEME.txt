@@ -1,0 +1,41 @@
+BLUE TV para Windows 10 y 11 de 64 bits
+
+1. Extrae todos los archivos del ZIP a una misma carpeta.
+2. Abre BLUE TV.exe. Cuando aparezca el cuadro de credenciales, pega en
+   Contraseña la línea completa que recibiste (equipo.secreto).
+3. Usa G para abrir la guía, ↑ y ↓ para cambiar de canal y F11 para
+   alternar la pantalla completa. Alt+F4 cierra la app.
+
+La guía y las señales se consultan a través de https://stick.bluetv.space.
+El Administrador de credenciales de Windows guarda el acceso si eliges
+recordarlo. Para borrarlo, quita BLUE TV/stick.bluetv.space de las
+credenciales genéricas de Windows.
+
+Las grabaciones y preferencias se guardan en %LOCALAPPDATA%\BLUE TV.
+
+Actualizaciones
+
+Extrae el ZIP en una carpeta de tu usuario con permiso de escritura.
+BLUE TV busca versiones al iniciar. Pulsa C y elige Actualizaciones para
+buscar una versión nueva o descargarla. Puedes seguir viendo la TV.
+La firma y el contenido se verifican antes de reemplazar el ejecutable.
+Puedes reiniciar desde ese menú o aplicar el cambio al abrir la app de
+nuevo. La copia anterior queda junto a la app como BLUE TV.previous.exe.
+Para recuperar el paquete completo visita
+https://github.com/notzairdev/bluetv-releases/releases/latest
+
+Componentes de terceros
+
+- Logo de TMDB por Travis Bell, reproducido sin modificaciones.
+  https://commons.wikimedia.org/wiki/File:Tmdb.new.logo.svg
+  Licencia CC BY-SA 4.0. https://creativecommons.org/licenses/by-sa/4.0/
+
+- Interfaz realizada con Slint. https://slint.dev/
+- libmpv 0.42.0 (LGPL), biblioteca reemplazable.
+  Binario y fuentes en https://github.com/mpv-player/mpv/releases/tag/v0.42.0
+  Compilación en https://github.com/mpv-player/mpv/blob/v0.42.0/DOCS/compile-windows.md
+- FFmpeg (LGPL), compilación g8524289d26.
+  Binario en https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/tag/autobuild-2026-11-29-12-41
+  Fuentes en https://github.com/FFmpeg/FFmpeg/tree/8524289d26
+  Compilación en https://github.com/FFmpeg-Builds/FFmpeg-Builds
+- Microsoft Visual C++ Runtime. Copyright Microsoft Corporation.
