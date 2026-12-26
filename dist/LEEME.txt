@@ -1,0 +1,145 @@
+BLUE TV para Windows 10 y 11 de 64 bits
+
+1. Extrae todos los archivos del ZIP a una misma carpeta.
+2. Abre BLUE TV.exe. Cuando aparezca el cuadro de credenciales, pega en
+   Contraseña la línea completa que recibiste (equipo.secreto).
+3. Usa G para abrir la guía, ↑ y ↓ para cambiar de canal y F11 para
+   alternar la pantalla completa. Alt+F4 cierra la app.
+
+La guía y las señales se consultan a través de https://stick.bluetv.space.
+El Administrador de credenciales de Windows guarda el acceso si eliges
+recordarlo. Para borrarlo, quita BLUE TV/stick.bluetv.space de las
+credenciales genéricas de Windows.
+
+Las grabaciones y preferencias se guardan en %LOCALAPPDATA%\BLUE TV.
+
+Actualizaciones
+
+Extrae el ZIP en una carpeta de tu usuario con permiso de escritura.
+BLUE TV busca versiones al iniciar. Pulsa C y elige Actualizaciones para
+buscar una versión nueva o descargarla. Puedes seguir viendo la TV.
+La firma y el contenido se verifican antes de reemplazar el ejecutable.
+Puedes reiniciar desde ese menú o aplicar el cambio al abrir la app de
+nuevo. La copia anterior queda junto a la app como BLUE TV.previous.exe.
+Para recuperar el paquete completo visita
+https://github.com/notzairdev/bluetv-releases/releases/latest
+
+Componentes de terceros
+
+- Logo de TMDB por Travis Bell, reproducido sin modificaciones.
+  https://commons.wikimedia.org/wiki/File:Tmdb.new.logo.svg
+  Licencia CC BY-SA 4.0. https://creativecommons.org/licenses/by-sa/4.0/
+
+- Interfaz realizada con Slint. https://slint.dev/
+- libmpv 0.42.0 (LGPL), biblioteca reemplazable.
+  Binario y fuentes en https://github.com/mpv-player/mpv/releases/tag/v0.42.0
+  Compilación en https://github.com/mpv-player/mpv/blob/v0.42.0/DOCS/compile-windows.md
+- FFmpeg (LGPL), compilación g8524289d26.
+  Binario en https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/tag/autobuild-2026-11-29-12-41
+  Fuentes en https://github.com/FFmpeg/FFmpeg/tree/8524289d26
+  Compilación en https://github.com/FFmpeg-Builds/FFmpeg-Builds
+- Microsoft Visual C++ Runtime. Copyright Microsoft Corporation.
+
+Teclas de BLUE TV 0.3.0
+
+Pulsa C y elige Tema. En SKY HD+ abre Config. y Ayuda y luego Temas.
+Espacio pausa la señal, J retrocede, L avanza y X vuelve al vivo.
+Pulsa R para grabar y F4 para abrir la biblioteca de grabaciones.
+
+Tipografía BlueRetro del tema SKY HD+
+
+BlueRetro deriva de Telex. Se distribuye con la siguiente licencia.
+
+Copyright 2011 The Telex Project Authors (andres.torresi@htfonts.com), with Reserved Font Name Telex.
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
